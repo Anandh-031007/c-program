@@ -1,0 +1,29 @@
+#include<stdio.h>
+#include<stdlib.h>
+#include<time.h>
+void pass_reset(){
+    printf("enter phone_number\n");
+    long long phone_number;
+    scanf("%d",&phone_number);
+    srand(time(0));
+    int OTP=10000+rand()%9000;
+    printf("OTP has sent to you phone_number\n");
+    printf("%d is your OTP\n",OTP);
+    int user_OTP;
+    printf("enter OTP\n");
+    scanf("%d",&user_OTP);
+    if(user_OTP==OTP){
+        printf("enter new password :\n");
+        int user_pass;
+        scanf("%d",&user_pass);
+        printf("password reset sucessfully\n");
+        return;
+    }
+    else{
+        printf("wrong OTP\n");
+       pass_reset();
+        }
+}
+void main(){
+    pass_reset();
+}
